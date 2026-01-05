@@ -43,8 +43,8 @@ public class CellularAutomaton {
 
     private int calcNewRule(final int leftRule, final int centerRule, final int rightRule,
                             final int leftState, final int centerState, final int rightState) {
-        final int value = centerRule;
-        return value;
+        final int config = (leftState << 2) | (centerState << 1) | rightState;
+        return (leftRule ^ centerRule ^ rightRule) ^ (1 << config);
     }
 
     private int calcNewState(final int rule, final int leftState, final int centerState, final int rightState) {

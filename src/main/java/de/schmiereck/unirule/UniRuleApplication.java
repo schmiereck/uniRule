@@ -37,7 +37,7 @@ public class UniRuleApplication {
         frame.setVisible(true);
 
         // Timer for animation
-        final Timer timer = new Timer(50, e -> {
+        final Timer timer = new Timer(25, e -> {
             panel.nextStep();
         });
         timer.start();
