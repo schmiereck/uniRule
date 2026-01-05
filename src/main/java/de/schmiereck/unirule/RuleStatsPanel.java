@@ -14,6 +14,7 @@ public class RuleStatsPanel extends JPanel {
         this.history = new ArrayList<>();
         this.maxCount = maxCount;
         this.setBackground(Color.LIGHT_GRAY);
+        this.setDoubleBuffered(true);
     }
 
     public void reset(final int maxCount) {
