@@ -8,7 +8,7 @@ import java.util.List;
 public class AutomatonPanel extends JPanel {
     private final CellularAutomaton automaton;
     private final List<List<Cell>> history;
-    private final int cellSize = 4;
+    private int cellSize = 4;
     private DisplayMode displayMode = DisplayMode.COMBINED;
 
     public AutomatonPanel(final CellularAutomaton automaton) {
@@ -20,6 +20,16 @@ public class AutomatonPanel extends JPanel {
     public void setDisplayMode(final DisplayMode displayMode) {
         this.displayMode = displayMode;
         this.repaint();
+    }
+
+    public void setCellSize(final int cellSize) {
+        this.cellSize = cellSize;
+        this.revalidate();
+        this.repaint();
+    }
+
+    public int getCellSize() {
+        return this.cellSize;
     }
 
     @Override

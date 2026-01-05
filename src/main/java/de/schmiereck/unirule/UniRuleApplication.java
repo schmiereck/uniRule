@@ -67,6 +67,33 @@ public class UniRuleApplication {
         toolBar.add(btnStateOnly);
         toolBar.add(btnCombined);
 
+        toolBar.addSeparator();
+        toolBar.add(new JLabel("Cell Size: "));
+
+        final JLabel lblCellSize = new JLabel(String.valueOf(panel.getCellSize()));
+
+        final JButton btnDecreaseSize = new JButton("-");
+        btnDecreaseSize.addActionListener(e -> {
+            final int newSize = panel.getCellSize() - 1;
+            if (newSize >= 1) {
+                panel.setCellSize(newSize);
+                lblCellSize.setText(String.valueOf(newSize));
+            }
+        });
+
+        final JButton btnIncreaseSize = new JButton("+");
+        btnIncreaseSize.addActionListener(e -> {
+            final int newSize = panel.getCellSize() + 1;
+            if (newSize <= 8) {
+                panel.setCellSize(newSize);
+                lblCellSize.setText(String.valueOf(newSize));
+            }
+        });
+
+        toolBar.add(btnDecreaseSize);
+        toolBar.add(lblCellSize);
+        toolBar.add(btnIncreaseSize);
+
         frame.add(toolBar, BorderLayout.NORTH);
         frame.add(splitPane, BorderLayout.CENTER);
 
