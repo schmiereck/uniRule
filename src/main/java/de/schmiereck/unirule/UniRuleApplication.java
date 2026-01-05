@@ -27,13 +27,18 @@ public class UniRuleApplication {
 
     private void createAndShowGUI() {
         final JFrame frame = new JFrame("1D Cellular Automaton");
+
+        final int cellCount = 256;
+        //final int cellCount = 256 * 4;
+
+        final int automatonPanelWidth = cellCount * 4 + 4;
+        final int statsPanelWidth = cellCount * 2;
+
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1192, 642);
+        frame.setSize(automatonPanelWidth + statsPanelWidth, 642);
 
-        final int cellCount = 200;
-
-        final CellularAutomaton automaton = new CellularAutomaton(cellCount, 30); // Rule 30
-        //final CellularAutomaton automaton = new CellularAutomaton(cellCount, -1); // Random Rules and States.
+        //final CellularAutomaton automaton = new CellularAutomaton(cellCount, 30); // Rule 30
+        final CellularAutomaton automaton = new CellularAutomaton(cellCount, -1); // Random Rules and States.
         final AutomatonPanel panel = new AutomatonPanel(automaton);
         final JScrollPane automatonScrollPane = new JScrollPane(panel);
 
@@ -42,7 +47,7 @@ public class UniRuleApplication {
         statsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 
         final JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, automatonScrollPane, statsScrollPane);
-        splitPane.setDividerLocation(820);
+        splitPane.setDividerLocation(automatonPanelWidth);
         frame.add(splitPane);
 
         frame.setVisible(true);

@@ -10,11 +10,12 @@ public class CellularAutomaton {
 
     public CellularAutomaton(final int size, final int rule) {
         this.cellList = new ArrayList<>(size);
-        for (int i = 0; i < size; i++) {
+        for (int cellPos = 0; cellPos < size; cellPos++) {
             final int usedRule;
             final int usedState;
             if (rule == -1) {
-                usedRule = rnd.nextInt(256);
+                //usedRule = rnd.nextInt(256);
+                usedRule = rnd.nextInt(((cellPos * 255) / size) + 1);
                 usedState = rnd.nextInt(2);
             } else {
                 usedRule = rule;
@@ -31,10 +32,10 @@ public class CellularAutomaton {
     public void nextGeneration() {
         final int cellCount = cellList.size();
         final List<Cell> nextCellList = new ArrayList<>(cellCount);
-        for (int i = 0; i < cellCount; i++) {
-            final Cell leftCell = (i == 0) ? this.cellList.get(cellCount - 1) : this.cellList.get(i - 1);
-            final Cell centerCell = this.cellList.get(i);
-            final Cell rightCell = (i == cellCount - 1) ? this.cellList.get(0) : this.cellList.get(i + 1);
+        for (int cellPos = 0; cellPos < cellCount; cellPos++) {
+            final Cell leftCell = (cellPos == 0) ? this.cellList.get(cellCount - 1) : this.cellList.get(cellPos - 1);
+            final Cell centerCell = this.cellList.get(cellPos);
+            final Cell rightCell = (cellPos == cellCount - 1) ? this.cellList.get(0) : this.cellList.get(cellPos + 1);
 
             final int leftState = leftCell.getState();
             final int centerState = centerCell.getState();
@@ -44,7 +45,8 @@ public class CellularAutomaton {
             final int centerRule = centerCell.getRule();
             final int rightRule = rightCell.getRule();
 
-            final int newRule = this.calcNewRule(leftRule, centerRule, rightRule,
+            final int newRule = this.calcNewRule(cellPos,
+                    leftRule, centerRule, rightRule,
                     leftState, centerState, rightState);
 
             final int newState = this.calcNewState(centerRule, leftState, centerState, rightState);
@@ -54,10 +56,11 @@ public class CellularAutomaton {
         this.cellList = nextCellList;
     }
 
-    private int calcNewRule(final int leftRule, final int centerRule, final int rightRule,
+    private int calcNewRule(final int cellPos,
+                            final int leftRule, final int centerRule, final int rightRule,
                             final int leftState, final int centerState, final int rightState) {
         final int config = (leftState << 2) | (centerState << 1) | rightState;
-        return (leftRule ^ centerRule ^ rightRule) ^ (1 << config);
+        return ((leftRule ^ centerRule ^ rightRule) ^ (1 << config)) % (cellPos + 1);
     }
 
     private int calcNewState(final int rule, final int leftState, final int centerState, final int rightState) {
