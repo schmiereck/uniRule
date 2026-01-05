@@ -10,6 +10,8 @@ public class RuleStatsPanel extends JPanel {
     private final int rowHeight = 4;
     private final int maxCount;
 
+    private boolean drawLine = false;
+
     public RuleStatsPanel(final int maxCount) {
         this.history = new ArrayList<>();
         this.maxCount = maxCount;
@@ -35,18 +37,29 @@ public class RuleStatsPanel extends JPanel {
     protected void paintComponent(final Graphics g) {
         super.paintComponent(g);
 
+        final int halfRowHeight = + (this.rowHeight / 2);
+
         for (int y = 1; y < this.history.size(); y++) {
             final int[] prevCounts = this.history.get(y - 1);
             final int[] currCounts = this.history.get(y);
 
-            final int py1 = (y - 1) * this.rowHeight + (this.rowHeight / 2);
-            final int py2 = y * this.rowHeight + (this.rowHeight / 2);
+            final int py1 = (y - 1) * this.rowHeight;
+            final int py2 = y * this.rowHeight;
 
+            int xStacked = 0;
+            int xLastStacked = 0;
             for (int rule = 0; rule < 256; rule++) {
                 if (prevCounts[rule] > 0 || currCounts[rule] > 0) {
+                    final int x = currCounts[rule] * 2;
+                    xStacked += x;
                     g.setColor(AutomatonPanel.getRuleColor(rule));
-                    g.drawLine(prevCounts[rule], py1, currCounts[rule], py2);
+                    if (this.drawLine) {
+                        g.drawLine(prevCounts[rule], py1 + halfRowHeight, xStacked, py2 + halfRowHeight);
+                    } else {
+                        g.fillRect(xLastStacked, py1, currCounts[rule], this.rowHeight);
+                    }
                 }
+                xLastStacked = xStacked;
             }
         }
     }

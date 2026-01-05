@@ -28,7 +28,7 @@ public class UniRuleApplication {
     private void createAndShowGUI() {
         final JFrame frame = new JFrame("1D Cellular Automaton");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(1200, 640);
+        frame.setSize(1192, 642);
 
         final int cellCount = 200;
 
