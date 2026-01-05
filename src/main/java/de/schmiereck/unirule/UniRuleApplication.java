@@ -94,6 +94,33 @@ public class UniRuleApplication {
         toolBar.add(lblCellSize);
         toolBar.add(btnIncreaseSize);
 
+        toolBar.addSeparator();
+        toolBar.add(new JLabel("Size: "));
+
+        final Integer[] sizes = new Integer[8];
+        for (int i = 0; i < 8; i++) {
+            sizes[i] = 256 * (i + 1);
+        }
+        final JComboBox<Integer> sizeComboBox = new JComboBox<>(sizes);
+        sizeComboBox.setSelectedItem(cellCount);
+        sizeComboBox.setMaximumSize(new Dimension(100, 30));
+        toolBar.add(sizeComboBox);
+
+        final JButton btnStart = new JButton("Start");
+        btnStart.addActionListener(e -> {
+            final int newSize = (Integer) sizeComboBox.getSelectedItem();
+            final CellularAutomaton newAutomaton = new CellularAutomaton(newSize, -1);
+            panel.reset(newAutomaton);
+            statsPanel.reset(newSize);
+
+            final int newAutomatonPanelWidth = newSize * panel.getCellSize() + 4;
+            splitPane.setDividerLocation(newAutomatonPanelWidth);
+
+            final int newStatsPanelWidth = newSize * 2;
+            frame.setSize(newAutomatonPanelWidth + newStatsPanelWidth, 642);
+        });
+        toolBar.add(btnStart);
+
         frame.add(toolBar, BorderLayout.NORTH);
         frame.add(splitPane, BorderLayout.CENTER);
 
@@ -106,7 +133,7 @@ public class UniRuleApplication {
             final JScrollBar vertical = statsScrollPane.getVerticalScrollBar();
             final boolean atBottom = (vertical.getValue() + vertical.getVisibleAmount() >= vertical.getMaximum());
 
-            statsPanel.addGeneration(automaton.getCellList());
+            statsPanel.addGeneration(panel.getAutomaton().getCellList());
 
             if (atBottom) {
                 SwingUtilities.invokeLater(() -> vertical.setValue(vertical.getMaximum()));

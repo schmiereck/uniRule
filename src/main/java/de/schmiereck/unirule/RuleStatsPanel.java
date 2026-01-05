@@ -8,12 +8,19 @@ import java.util.List;
 public class RuleStatsPanel extends JPanel {
     private final List<int[]> history;
     private final int rowHeight = 4;
-    private final int maxCount;
+    private int maxCount;
 
     public RuleStatsPanel(final int maxCount) {
         this.history = new ArrayList<>();
         this.maxCount = maxCount;
         this.setBackground(Color.LIGHT_GRAY);
+    }
+
+    public void reset(final int maxCount) {
+        this.maxCount = maxCount;
+        this.history.clear();
+        this.revalidate();
+        this.repaint();
     }
 
     public void addGeneration(final List<Cell> cellList) {
@@ -71,4 +78,3 @@ public class RuleStatsPanel extends JPanel {
         }
     }
 }
-

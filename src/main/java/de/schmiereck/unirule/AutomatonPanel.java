@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AutomatonPanel extends JPanel {
-    private final CellularAutomaton automaton;
+    private CellularAutomaton automaton;
     private final List<List<Cell>> history;
     private int cellSize = 4;
     private DisplayMode displayMode = DisplayMode.COMBINED;
@@ -15,6 +15,14 @@ public class AutomatonPanel extends JPanel {
         this.automaton = automaton;
         this.history = new ArrayList<>();
         this.saveState();
+    }
+
+    public void reset(final CellularAutomaton automaton) {
+        this.automaton = automaton;
+        this.history.clear();
+        this.saveState();
+        this.revalidate();
+        this.repaint();
     }
 
     public void setDisplayMode(final DisplayMode displayMode) {
@@ -30,6 +38,10 @@ public class AutomatonPanel extends JPanel {
 
     public int getCellSize() {
         return this.cellSize;
+    }
+
+    public CellularAutomaton getAutomaton() {
+        return this.automaton;
     }
 
     @Override
@@ -73,6 +85,9 @@ public class AutomatonPanel extends JPanel {
                         g.setColor(Color.WHITE);
                     }
                     g.fillRect(px, py, this.cellSize, this.cellSize);
+
+                    g.setColor(Color.LIGHT_GRAY);
+                    g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
                 } else {
                     g.setColor(getRuleColor(cell.getRule()));
                     g.fillRect(px, py, this.cellSize, this.cellSize);
