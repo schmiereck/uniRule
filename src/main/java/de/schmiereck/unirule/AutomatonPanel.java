@@ -9,11 +9,17 @@ public class AutomatonPanel extends JPanel {
     private final CellularAutomaton automaton;
     private final List<List<Cell>> history;
     private final int cellSize = 4;
+    private DisplayMode displayMode = DisplayMode.COMBINED;
 
     public AutomatonPanel(final CellularAutomaton automaton) {
         this.automaton = automaton;
         this.history = new ArrayList<>();
         this.saveState();
+    }
+
+    public void setDisplayMode(final DisplayMode displayMode) {
+        this.displayMode = displayMode;
+        this.repaint();
     }
 
     @Override
@@ -50,15 +56,29 @@ public class AutomatonPanel extends JPanel {
                 final int px = x * this.cellSize;
                 final int py = y * this.cellSize;
 
-                g.setColor(this.getRuleColor(cell.getRule()));
-                g.fillRect(px, py, this.cellSize, this.cellSize);
-
-                if (cell.getState() == 1) {
-                    g.setColor(Color.BLACK);
+                if (this.displayMode == DisplayMode.STATE_ONLY) {
+                    if (cell.getState() == 1) {
+                        g.setColor(Color.BLACK);
+                    } else {
+                        g.setColor(Color.WHITE);
+                    }
+                    g.fillRect(px, py, this.cellSize, this.cellSize);
                 } else {
-                    g.setColor(Color.WHITE);
+                    g.setColor(getRuleColor(cell.getRule()));
+                    g.fillRect(px, py, this.cellSize, this.cellSize);
                 }
-                g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
+
+                if (this.displayMode == DisplayMode.COMBINED) {
+                    if (cell.getState() == 1) {
+                        g.setColor(Color.BLACK);
+                    } else {
+                        g.setColor(Color.WHITE);
+                    }
+                    g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
+                } else if (this.displayMode == DisplayMode.RULE_ONLY) {
+                    g.setColor(getRuleColor(cell.getRule()).darker());
+                    g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
+                }
             }
         }
     }

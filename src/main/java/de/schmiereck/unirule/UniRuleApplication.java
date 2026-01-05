@@ -6,6 +6,7 @@ import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.annotation.Bean;
 
 import javax.swing.*;
+import java.awt.*;
 
 @SpringBootApplication
 public class UniRuleApplication {
@@ -36,6 +37,7 @@ public class UniRuleApplication {
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(automatonPanelWidth + statsPanelWidth, 642);
+        frame.setLayout(new BorderLayout());
 
         //final CellularAutomaton automaton = new CellularAutomaton(cellCount, 30); // Rule 30
         final CellularAutomaton automaton = new CellularAutomaton(cellCount, -1); // Random Rules and States.
@@ -48,7 +50,25 @@ public class UniRuleApplication {
 
         final JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, automatonScrollPane, statsScrollPane);
         splitPane.setDividerLocation(automatonPanelWidth);
-        frame.add(splitPane);
+
+        final JToolBar toolBar = new JToolBar();
+
+        final JButton btnRuleOnly = new JButton("Rule Only");
+        btnRuleOnly.addActionListener(e -> panel.setDisplayMode(DisplayMode.RULE_ONLY));
+
+        final JButton btnStateOnly = new JButton("State Only");
+        btnStateOnly.addActionListener(e -> panel.setDisplayMode(DisplayMode.STATE_ONLY));
+
+        final JButton btnCombined = new JButton("Combined");
+        btnCombined.addActionListener(e -> panel.setDisplayMode(DisplayMode.COMBINED));
+
+        toolBar.add(new JLabel("Display Mode: "));
+        toolBar.add(btnRuleOnly);
+        toolBar.add(btnStateOnly);
+        toolBar.add(btnCombined);
+
+        frame.add(toolBar, BorderLayout.NORTH);
+        frame.add(splitPane, BorderLayout.CENTER);
 
         frame.setVisible(true);
 
