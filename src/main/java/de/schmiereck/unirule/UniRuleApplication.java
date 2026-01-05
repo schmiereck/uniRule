@@ -33,6 +33,7 @@ public class UniRuleApplication {
         final int cellCount = 200;
 
         final CellularAutomaton automaton = new CellularAutomaton(cellCount, 30); // Rule 30
+        //final CellularAutomaton automaton = new CellularAutomaton(cellCount, -1); // Random Rules and States.
         final AutomatonPanel panel = new AutomatonPanel(automaton);
         final JScrollPane automatonScrollPane = new JScrollPane(panel);
 

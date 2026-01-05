@@ -2,17 +2,30 @@ package de.schmiereck.unirule;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class CellularAutomaton {
     private List<Cell> cellList;
+    private static final Random rnd = new Random();
 
     public CellularAutomaton(final int size, final int rule) {
         this.cellList = new ArrayList<>(size);
         for (int i = 0; i < size; i++) {
-            this.cellList.add(new Cell(rule, 0));
+            final int usedRule;
+            final int usedState;
+            if (rule == -1) {
+                usedRule = rnd.nextInt(256);
+                usedState = rnd.nextInt(2);
+            } else {
+                usedRule = rule;
+                usedState = 0;
+            }
+            this.cellList.add(new Cell(usedRule, usedState));
         }
-        // Set center cell to 1
-        this.cellList.get(size / 2).setState(1);
+        if (rule != -1) {
+            // Set center cell to 1
+            this.cellList.get(size / 2).setState(1);
+        }
     }
 
     public void nextGeneration() {
