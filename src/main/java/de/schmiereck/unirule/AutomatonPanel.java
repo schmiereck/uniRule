@@ -7,7 +7,7 @@ import java.util.List;
 
 public class AutomatonPanel extends JPanel {
     private final CellularAutomaton automaton;
-    private final List<List<Integer>> history;
+    private final List<List<Cell>> history;
     private final int cellSize = 4;
 
     public AutomatonPanel(final CellularAutomaton automaton) {
@@ -28,11 +28,7 @@ public class AutomatonPanel extends JPanel {
     }
 
     private void saveState() {
-        final List<Integer> currentState = new ArrayList<>();
-        for (final Cell cell : automaton.getCells()) {
-            currentState.add(cell.getState());
-        }
-        this.history.add(currentState);
+        this.history.add(new ArrayList<>(this.automaton.getCells()));
 
         final int panelHeight = getHeight();
         if (panelHeight > 0) {
@@ -48,13 +44,28 @@ public class AutomatonPanel extends JPanel {
         super.paintComponent(g);
 
         for (int y = 0; y < this.history.size(); y++) {
-            final List<Integer> row = this.history.get(y);
+            final List<Cell> row = this.history.get(y);
             for (int x = 0; x < row.size(); x++) {
-                if (row.get(x) == 1) {
+                final Cell cell = row.get(x);
+                final int px = x * this.cellSize;
+                final int py = y * this.cellSize;
+
+                if (cell.getState() == 1) {
                     g.setColor(Color.BLACK);
-                    g.fillRect(x * this.cellSize, y * this.cellSize, this.cellSize, this.cellSize);
+                    g.fillRect(px, py, this.cellSize, this.cellSize);
+                } else {
+                    g.setColor(Color.WHITE);
+                    g.fillRect(px, py, this.cellSize, this.cellSize);
                 }
+
+                g.setColor(this.getRuleColor(cell.getRule()));
+                g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
             }
         }
+    }
+
+    private Color getRuleColor(final int rule) {
+        final float hue = (rule * 0.618033988749895f) % 1.0f;
+        return Color.getHSBColor(hue, 1.0f, 1.0f);
     }
 }
