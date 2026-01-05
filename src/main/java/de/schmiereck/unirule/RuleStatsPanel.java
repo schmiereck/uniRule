@@ -25,7 +25,7 @@ public class RuleStatsPanel extends JPanel {
     }
 
     public void addGeneration(final List<Cell> cellList) {
-        final int[] countArr = new int[256];
+        final int[] countArr = new int[CellularAutomaton.MaxState + 1];
         for (final Cell cell : cellList) {
             countArr[cell.getRule()]++;
         }
@@ -36,7 +36,7 @@ public class RuleStatsPanel extends JPanel {
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(this.maxCount + 20, this.history.size() * this.rowHeight);
+        return new Dimension(300, this.history.size() * this.rowHeight);
     }
 
     @Override
@@ -63,7 +63,7 @@ public class RuleStatsPanel extends JPanel {
             final int py = y * this.rowHeight;
 
             int currentCountSum = 0;
-            for (int rule = 0; rule < 256; rule++) {
+            for (int rule = 0; rule < CellularAutomaton.MaxState; rule++) {
                 if (currCounts[rule] > 0) {
                     final int xStart = (currentCountSum * width) / this.maxCount;
                     currentCountSum += currCounts[rule];

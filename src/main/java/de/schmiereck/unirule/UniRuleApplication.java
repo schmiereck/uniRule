@@ -33,7 +33,7 @@ public class UniRuleApplication {
         //final int cellCount = 256 * 4;
 
         final int automatonPanelWidth = cellCount * 4 + 4;
-        final int statsPanelWidth = cellCount * 2;
+        final int statsPanelWidth = 300;
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(automatonPanelWidth + statsPanelWidth, 642);
@@ -49,6 +49,7 @@ public class UniRuleApplication {
         statsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
 
         final JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, automatonScrollPane, statsScrollPane);
+        splitPane.setResizeWeight(1.0);
         splitPane.setDividerLocation(automatonPanelWidth);
 
         final JToolBar toolBar = new JToolBar();
@@ -112,12 +113,6 @@ public class UniRuleApplication {
             final CellularAutomaton newAutomaton = new CellularAutomaton(newSize, -1);
             panel.reset(newAutomaton);
             statsPanel.reset(newSize);
-
-            final int newAutomatonPanelWidth = newSize * panel.getCellSize() + 4;
-            splitPane.setDividerLocation(newAutomatonPanelWidth);
-
-            final int newStatsPanelWidth = newSize * 2;
-            frame.setSize(newAutomatonPanelWidth + newStatsPanelWidth, 642);
         });
         toolBar.add(btnStart);
 

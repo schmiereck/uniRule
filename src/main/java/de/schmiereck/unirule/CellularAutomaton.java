@@ -7,6 +7,8 @@ import java.util.Random;
 public class CellularAutomaton {
     private List<Cell> cellList;
     private static final Random rnd = new Random();
+    public static final int MaxState = 255;
+    //public static final int MaxState = 32;
 
     public CellularAutomaton(final int size, final int rule) {
         this.cellList = new ArrayList<>(size);
@@ -14,8 +16,8 @@ public class CellularAutomaton {
             final int usedRule;
             final int usedState;
             if (rule == -1) {
-                //usedRule = rnd.nextInt(256);
-                usedRule = rnd.nextInt(((cellPos * 255) / size) + 1);
+                //usedRule = rnd.nextInt(MaxState + 1);
+                usedRule = rnd.nextInt(((cellPos * MaxState) / size) + 1);
                 usedState = rnd.nextInt(2);
             } else {
                 usedRule = rule;
@@ -60,7 +62,7 @@ public class CellularAutomaton {
                             final int leftRule, final int centerRule, final int rightRule,
                             final int leftState, final int centerState, final int rightState) {
         final int config = (leftState << 2) | (centerState << 1) | rightState;
-        return ((leftRule ^ centerRule ^ rightRule) ^ (1 << config)) % (cellPos + 1);
+        return ((leftRule ^ centerRule ^ rightRule) ^ (1 << config))  % (cellPos + 1);
     }
 
     private int calcNewState(final int rule, final int leftState, final int centerState, final int rightState) {
