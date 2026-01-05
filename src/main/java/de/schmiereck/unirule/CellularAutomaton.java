@@ -4,24 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CellularAutomaton {
-    private List<Cell> cells;
+    private List<Cell> cellList;
 
     public CellularAutomaton(final int size, final int rule) {
-        this.cells = new ArrayList<>(size);
+        this.cellList = new ArrayList<>(size);
         for (int i = 0; i < size; i++) {
-            this.cells.add(new Cell(rule, 0));
+            this.cellList.add(new Cell(rule, 0));
         }
         // Set center cell to 1
-        this.cells.get(size / 2).setState(1);
+        this.cellList.get(size / 2).setState(1);
     }
 
     public void nextGeneration() {
-        final int cellCount = cells.size();
-        final List<Cell> nextCells = new ArrayList<>(cellCount);
+        final int cellCount = cellList.size();
+        final List<Cell> nextCellList = new ArrayList<>(cellCount);
         for (int i = 0; i < cellCount; i++) {
-            final Cell leftCell = (i == 0) ? this.cells.get(cellCount - 1) : this.cells.get(i - 1);
-            final Cell centerCell = this.cells.get(i);
-            final Cell rightCell = (i == cellCount - 1) ? this.cells.get(0) : this.cells.get(i + 1);
+            final Cell leftCell = (i == 0) ? this.cellList.get(cellCount - 1) : this.cellList.get(i - 1);
+            final Cell centerCell = this.cellList.get(i);
+            final Cell rightCell = (i == cellCount - 1) ? this.cellList.get(0) : this.cellList.get(i + 1);
 
             final int leftState = leftCell.getState();
             final int centerState = centerCell.getState();
@@ -36,9 +36,9 @@ public class CellularAutomaton {
 
             final int newState = this.calcNewState(centerRule, leftState, centerState, rightState);
 
-            nextCells.add(new Cell(newRule, newState));
+            nextCellList.add(new Cell(newRule, newState));
         }
-        this.cells = nextCells;
+        this.cellList = nextCellList;
     }
 
     private int calcNewRule(final int leftRule, final int centerRule, final int rightRule,
@@ -52,8 +52,8 @@ public class CellularAutomaton {
         return (rule >> value) & 1;
     }
 
-    public List<Cell> getCells() {
-        return cells;
+    public List<Cell> getCellList() {
+        return cellList;
     }
 }
 

@@ -28,17 +28,36 @@ public class UniRuleApplication {
     private void createAndShowGUI() {
         final JFrame frame = new JFrame("1D Cellular Automaton");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(818, 640);
+        frame.setSize(1200, 640);
 
-        final CellularAutomaton automaton = new CellularAutomaton(200, 30); // Rule 30
+        final int cellCount = 200;
+
+        final CellularAutomaton automaton = new CellularAutomaton(cellCount, 30); // Rule 30
         final AutomatonPanel panel = new AutomatonPanel(automaton);
-        frame.add(new JScrollPane(panel));
+        final JScrollPane automatonScrollPane = new JScrollPane(panel);
+
+        final RuleStatsPanel statsPanel = new RuleStatsPanel(cellCount);
+        final JScrollPane statsScrollPane = new JScrollPane(statsPanel);
+        statsScrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+
+        final JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, automatonScrollPane, statsScrollPane);
+        splitPane.setDividerLocation(820);
+        frame.add(splitPane);
 
         frame.setVisible(true);
 
         // Timer for animation
         final Timer timer = new Timer(25, e -> {
             panel.nextStep();
+
+            final JScrollBar vertical = statsScrollPane.getVerticalScrollBar();
+            final boolean atBottom = (vertical.getValue() + vertical.getVisibleAmount() >= vertical.getMaximum());
+
+            statsPanel.addGeneration(automaton.getCellList());
+
+            if (atBottom) {
+                SwingUtilities.invokeLater(() -> vertical.setValue(vertical.getMaximum()));
+            }
         });
         timer.start();
     }

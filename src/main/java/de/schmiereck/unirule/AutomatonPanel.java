@@ -18,7 +18,7 @@ public class AutomatonPanel extends JPanel {
 
     @Override
     public Dimension getPreferredSize() {
-        return new Dimension(automaton.getCells().size() * this.cellSize, 600);
+        return new Dimension(automaton.getCellList().size() * this.cellSize, 600);
     }
 
     public void nextStep() {
@@ -28,7 +28,7 @@ public class AutomatonPanel extends JPanel {
     }
 
     private void saveState() {
-        this.history.add(new ArrayList<>(this.automaton.getCells()));
+        this.history.add(new ArrayList<>(this.automaton.getCellList()));
 
         final int panelHeight = getHeight();
         if (panelHeight > 0) {
@@ -50,21 +50,20 @@ public class AutomatonPanel extends JPanel {
                 final int px = x * this.cellSize;
                 final int py = y * this.cellSize;
 
+                g.setColor(this.getRuleColor(cell.getRule()));
+                g.fillRect(px, py, this.cellSize, this.cellSize);
+
                 if (cell.getState() == 1) {
                     g.setColor(Color.BLACK);
-                    g.fillRect(px, py, this.cellSize, this.cellSize);
                 } else {
                     g.setColor(Color.WHITE);
-                    g.fillRect(px, py, this.cellSize, this.cellSize);
                 }
-
-                g.setColor(this.getRuleColor(cell.getRule()));
                 g.drawRect(px, py, this.cellSize - 1, this.cellSize - 1);
             }
         }
     }
 
-    private Color getRuleColor(final int rule) {
+    public static Color getRuleColor(final int rule) {
         final float hue = (rule * 0.618033988749895f) % 1.0f;
         return Color.getHSBColor(hue, 1.0f, 1.0f);
     }
